@@ -1,0 +1,25 @@
+# Requirements for ColBERT Table Pruner (colbert_pruner_wikitab.py)
+#
+# IMPORTANT: Requires Python 3.10 or 3.11 (NOT 3.12 or 3.13)
+# The voyager package (ragatouille dependency) doesn't support Python 3.13
+#
+# Setup instructions:
+#   conda create -n wikitab python=3.11 -y
+#   conda activate wikitab
+#   pip install -r requirements.txt
+
+# Core dependencies
+torch>=2.0.0,<2.5.0
+tqdm>=4.65.0
+
+# RAGatouille with compatible versions
+# Pin ragatouille to avoid breaking changes in 0.0.10+
+ragatouille==0.0.8.post4
+langchain>=0.1.0,<0.2.0
+langchain-core>=0.1.0,<0.2.0
+
+# Pin transformers - AdamW was removed in newer versions
+transformers>=4.36.0,<4.40.0
+
+# Optional but recommended for faster JSON parsing (~3x speedup)
+orjson>=3.9.0
